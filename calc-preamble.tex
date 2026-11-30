@@ -1,0 +1,42 @@
+% =============================================================
+%  五四学制四年级数学 · 计算专项训练
+%  公共样式：ctexart 默认字体与版式，只保留少量排版宏
+%  编译：xelatex 试题版.tex / xelatex 答案版.tex（各跑两遍）
+% =============================================================
+\usepackage{amsmath}
+\usepackage[top=1.7cm,bottom=1.6cm,left=1.8cm,right=1.8cm]{geometry}
+
+% 竖式用数组：数位紧挨
+\setlength{\arraycolsep}{0pt}
+\setlength{\parindent}{0pt}
+\linespread{1.08}\selectfont
+
+% 大题标题：左对齐，接近默认样式
+\ctexset{
+  section/format = \Large\bfseries\raggedright,
+  section/beforeskip = 1.2ex plus 0.2ex,
+  section/afterskip = 0.5ex
+}
+
+% 题号：1．
+\newcommand{\pno}[1]{\zihao{-4}#1．\hspace{0.05em}}
+\newlength{\pnowidth}
+\AtBeginDocument{\settowidth{\pnowidth}{\zihao{-4}1．\hspace{0.05em}}}
+
+% 单元格：#1 高度  #2 内容
+\newcommand{\vcell}[2]{%
+  \parbox[t][#1][t]{0.315\textwidth}{\raggedright #2\par}}
+
+% 竖式（答案版）
+\newcommand{\shu}[1]{\par\vspace{0.04em}{\centering\zihao{5}$#1$\par}}
+
+% 主竖式与验算竖式并排（答案版）
+\newcommand{\shuyan}[2]{\par\vspace{0.04em}{\centering\zihao{5}%
+  \begin{minipage}[b]{0.42\linewidth}\centering$#1$\end{minipage}%
+  \hspace{0.15cm}%
+  \begin{minipage}[b]{0.42\linewidth}\centering
+    {\zihao{-5}验算：}\par\vspace{-0.10em}$#2$\end{minipage}\par}}
+
+% 脱式步骤（答案版）：等号与题目里算式的开头对齐
+\newcommand{\steps}[1]{\par\vspace{0.02em}{\zihao{5}\hspace*{\pnowidth}$\begin{aligned}#1\end{aligned}$}}
+\newcommand{\rel}[1]{\par{\zihao{-5}\hspace*{\pnowidth}（#1）}}
